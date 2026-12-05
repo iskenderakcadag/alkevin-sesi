@@ -4,33 +4,44 @@ import { getCollection } from 'astro:content';
 import { SITE, u, tarih } from '../site';
 const base = import.meta.env.BASE_URL;
 const sirala = (a, b) => b.data.tarih.valueOf() - a.data.tarih.valueOf();
-const bultenler = (await getCollection('bulten')).sort(sirala).slice(0, 4);
-const bolumler = (await getCollection('podcast')).sort(sirala).slice(0, 3);
-const paylasimlar = (await getCollection('instagram')).sort(sirala).slice(0, 4);
+const bultenler = (await getCollection('bulten')).sort(sirala).slice(0, 2).map(e => ({
+  tur: 'Bülten', href: `${base}bulten/${e.id}/`, baslik: e.data.baslik, img: e.data.kapak, no: `#${e.data.sayi}`, renk: 'navy', tarih: e.data.tarih }));
+const bolumler = (await getCollection('podcast')).sort(sirala).slice(0, 2).map(e => ({
+  tur: 'Podcast', href: `${base}podcast/${e.id}/`, baslik: e.data.baslik, img: undefined, no: `#${e.data.bolum}`, renk: 'red', tarih: e.data.tarih }));
+const paylasimlar = (await getCollection('instagram')).sort(sirala).slice(0, 2).map(e => ({
+  tur: 'Instagram', href: e.data.baglanti, baslik: e.data.baslik, img: e.data.gorsel, no: '@', renk: 'ink', tarih: e.data.tarih }));
+const son = [...bultenler, ...bolumler, ...paylasimlar].sort((a, b) => b.tarih.valueOf() - a.tarih.valueOf()).slice(0, 6);
+const kapilar = [
+  ['bulten/', 'Bülten', 'Ayda bir, cebinde.', 'navy'],
+  ['podcast/', 'Podcast', 'Koridorun sesi.', 'red'],
+  ['instagram/', 'Instagram', 'Gün gün, kare kare.', 'ink'],
+];
 ---
 <Base>
-  <section class="hero">
-    <h1>{SITE.ad}</h1>
-    <p class="lead">{SITE.slogan}. Okulumuzda olup biteni, öğrencilerin sesinden; bülten, podcast ve sosyal medya yayınlarıyla duyuruyoruz.</p>
-    <a class="btn" href={SITE.instagram}>Instagram'da takip et</a>
-    <a class="btn alt" href={`${base}bulten/`}>Bültenleri oku</a>
+  <section class="hero2">
+    <p class="tag">ALKEV Öğrenci Birliği Meclisi destekli</p>
+    <h1>Okulun sesi,<br /><em>bizim</em> sesimiz.</h1>
+    <p class="lead">Neler oluyor, kim ne yapıyor, ne konuşuluyor? Öğrencilerden öğrencilere.</p>
+    <a class="btn" href={SITE.instagram}>Bizi takip et</a>
+    <a class="btn alt" href={`${base}bulten/`}>Son sayıya bak</a>
   </section>
 
-  <h2>Son bültenler</h2>
-  {bultenler.length ? <div class="grid">{bultenler.map(b => (
-    <a class="card" href={`${base}bulten/${b.id}/`}>
-      {b.data.kapak && <img src={u(b.data.kapak)} alt="" />}
-      <div class="in"><span class="tag">Sayı {b.data.sayi}</span><h3>{b.data.baslik}</h3><span class="muted">{tarih(b.data.tarih)}</span></div>
-    </a>))}</div> : <p class="muted">İlk sayı yakında.</p>}
+  <section class="gates">
+    {kapilar.map(([h, ad, alt, renk]) => (
+      <a class={`gate ${renk}`} href={`${base}${h}`}><span class="gate-t">{ad}</span><span class="gate-s">{alt}</span><span class="arrow">→</span></a>
+    ))}
+  </section>
 
-  <h2>Podcast</h2>
-  {bolumler.length ? <ul class="list">{bolumler.map(p => (
-    <li><span class="tag">Bölüm {p.data.bolum}</span><h3><a href={`${base}podcast/${p.id}/`}>{p.data.baslik}</a></h3><span class="muted">{tarih(p.data.tarih)}</span></li>))}</ul> : <p class="muted">İlk bölüm yakında.</p>}
+  <h2>Yeni çıkanlar</h2>
+  {son.length ? <div class="tiles">{son.map(s => (
+    <a class={`tile ${s.renk}`} href={s.href}>
+      {s.img ? <img src={u(s.img)} alt="" loading="lazy" /> : <span class="mark">{s.no}</span>}
+      <span class="cap"><span class="tag">{s.tur}</span><strong>{s.baslik}</strong></span>
+    </a>))}</div> : <p class="muted">Çok yakında. Takipte kal!</p>}
 
-  <h2>Instagram'dan öne çıkanlar</h2>
-  {paylasimlar.length ? <div class="grid">{paylasimlar.map(i => (
-    <a class="card" href={i.data.baglanti}>
-      {i.data.gorsel && <img class="sq" src={u(i.data.gorsel)} alt="" />}
-      <div class="in"><h3>{i.data.baslik}</h3><span class="muted">{tarih(i.data.tarih)}</span></div>
-    </a>))}</div> : <p class="muted">Paylaşımlar yakında.</p>}
+  <section class="join">
+    <h2>Sen de sesini duyur</h2>
+    <p>Yazmak, çekmek, konuşmak ya da fikir vermek istiyorsan ekibe katıl.</p>
+    <a class="btn" href={`${base}iletisim/`}>Bize yaz</a>
+  </section>
 </Base>
