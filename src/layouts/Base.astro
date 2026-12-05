@@ -14,12 +14,13 @@ const nav = [
 const full = title ? `${title} · ${SITE.ad}` : SITE.ad;
 ---
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-tema="krem">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{full}</title>
   <meta name="description" content={description} />
+  <script is:inline>var t=new URLSearchParams(location.search).get("tema");if(t)document.documentElement.dataset.tema=t;</script>
   <link rel="icon" href={`${base}favicon.svg`} />
 </head>
 <body>
