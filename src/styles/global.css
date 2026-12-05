@@ -24,7 +24,7 @@ a{color:var(--link)}
 .card img.sq{aspect-ratio:1}
 .card .in{padding:12px 14px}
 .card h3{margin:0 0 4px;font-size:1rem}
-.tag{font-size:.78rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.tag{font-size:.78rem;color:var(--link);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
 .muted{color:var(--muted);font-size:.9rem}
 .list{list-style:none;padding:0;margin:0}
 .list li{padding:16px 0;border-bottom:1px solid var(--line)}
