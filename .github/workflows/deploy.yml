@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      # Okul alan adına geçerken: SITE=https://sesi.alkev.k12.tr  BASE=  (boş)
+      # Okul alan adına geçerken: SITE=https://sesi.alkev.k12.tr  BASE=/
       - run: npm run build
         env:
           SITE: ${{ vars.SITE }}
