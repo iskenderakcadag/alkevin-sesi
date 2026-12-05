@@ -14,20 +14,20 @@ const nav = [
 const full = title ? `${title} · ${SITE.ad}` : SITE.ad;
 ---
 <!doctype html>
-<html lang="tr" data-tema="krem">
+<html lang="tr" data-tema="acik">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{full}</title>
   <meta name="description" content={description} />
-  <script is:inline>var t=new URLSearchParams(location.search).get("tema");if(t)document.documentElement.dataset.tema=t;</script>
+  <script is:inline>(function(){var t=null;try{t=localStorage.getItem("tema")}catch(e){}if(t!=="acik"&&t!=="koyu")t=matchMedia("(prefers-color-scheme: dark)").matches?"koyu":"acik";document.documentElement.dataset.tema=t})();</script>
   <link rel="icon" href={`${base}favicon.svg`} />
 </head>
 <body>
   <header class="top">
     <div class="wrap bar">
       <a class="brand" href={base}>ALKEV<span>'in Sesi</span></a>
-      <nav>{nav.map(([h, l]) => <a href={`${base}${h}`}>{l}</a>)}</nav>
+      <nav>{nav.map(([h, l]) => <a href={`${base}${h}`}>{l}</a>)}<button class="tema" type="button" id="tema" aria-label="Açık/koyu modu değiştir">Tema</button></nav>
     </div>
   </header>
   <main class="wrap"><slot /></main>
@@ -37,5 +37,10 @@ const full = title ? `${title} · ${SITE.ad}` : SITE.ad;
       <p class="muted">Bu kanal öğrenciler tarafından hazırlanır; yayınlanan içerikler ALKEV'in resmî görüşünü temsil etmez.</p>
     </div>
   </footer>
+<script is:inline>
+var b=document.getElementById('tema'),r=document.documentElement;
+function g(){b.textContent=r.dataset.tema==='koyu'?'☀ Açık mod':'☾ Koyu mod'}
+g();b.onclick=function(){var n=r.dataset.tema==='koyu'?'acik':'koyu';r.dataset.tema=n;try{localStorage.setItem('tema',n)}catch(e){}g()};
+</script>
 </body>
 </html>
