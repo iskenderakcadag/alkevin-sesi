@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site';
+const { title, description = SITE.slogan } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const nav = [
+  ['bulten/', 'Bülten'],
+  ['podcast/', 'Podcast'],
+  ['instagram/', 'Instagram'],
+  ['ekip/', 'Ekip'],
+  ['ilkeler/', 'Yayın İlkeleri'],
+  ['iletisim/', 'İletişim'],
+];
+const full = title ? `${title} · ${SITE.ad}` : SITE.ad;
+---
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{full}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href={`${base}favicon.svg`} />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href={base}>ALKEV<span>'in Sesi</span></a>
+      <nav>{nav.map(([h, l]) => <a href={`${base}${h}`}>{l}</a>)}</nav>
+    </div>
+  </header>
+  <main class="wrap"><slot /></main>
+  <footer>
+    <div class="wrap">
+      <p><strong>{SITE.ad}</strong> · {SITE.slogan}</p>
+      <p class="muted">Bu kanal öğrenciler tarafından hazırlanır; yayınlanan içerikler ALKEV'in resmî görüşünü temsil etmez.</p>
+    </div>
+  </footer>
+</body>
+</html>

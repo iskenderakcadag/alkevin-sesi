@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { tarih } from '../../site';
+const base = import.meta.env.BASE_URL;
+const hepsi = (await getCollection('podcast')).sort((a, b) => b.data.bolum - a.data.bolum);
+---
+<Base title="Podcast">
+  <h1>Podcast</h1>
+  <p class="lead">Öğrencilerin ve konukların sesinden bölümler.</p>
+  {hepsi.length ? <ul class="list">{hepsi.map(p => (
+    <li><span class="tag">Bölüm {p.data.bolum}</span><h3><a href={`${base}podcast/${p.id}/`}>{p.data.baslik}</a></h3>
+    <span class="muted">{tarih(p.data.tarih)}{p.data.konuk && ` · Konuk: ${p.data.konuk}`}</span>
+    {p.data.ozet && <p>{p.data.ozet}</p>}</li>))}</ul> : <p class="muted">Henüz bölüm yok.</p>}
+</Base>

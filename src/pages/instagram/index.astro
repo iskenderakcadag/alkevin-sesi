@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE, u, tarih } from '../../site';
+const hepsi = (await getCollection('instagram')).sort((a, b) => b.data.tarih.valueOf() - a.data.tarih.valueOf());
+---
+<Base title="Instagram">
+  <h1>Instagram'dan öne çıkanlar</h1>
+  <p class="lead">Tüm paylaşımlar için <a href={SITE.instagram}>Instagram hesabımızı</a> takip edin.</p>
+  {hepsi.length ? <div class="grid">{hepsi.map(i => (
+    <a class="card" href={i.data.baglanti}>
+      {i.data.gorsel && <img class="sq" src={u(i.data.gorsel)} alt="" />}
+      <div class="in"><h3>{i.data.baslik}</h3><span class="muted">{tarih(i.data.tarih)}</span></div>
+    </a>))}</div> : <p class="muted">Henüz paylaşım eklenmedi.</p>}
+</Base>

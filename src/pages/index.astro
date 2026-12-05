@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE, u, tarih } from '../site';
+const base = import.meta.env.BASE_URL;
+const sirala = (a, b) => b.data.tarih.valueOf() - a.data.tarih.valueOf();
+const bultenler = (await getCollection('bulten')).sort(sirala).slice(0, 4);
+const bolumler = (await getCollection('podcast')).sort(sirala).slice(0, 3);
+const paylasimlar = (await getCollection('instagram')).sort(sirala).slice(0, 4);
+---
+<Base>
+  <section class="hero">
+    <h1>{SITE.ad}</h1>
+    <p class="lead">{SITE.slogan}. Okulumuzda olup biteni, öğrencilerin sesinden; bülten, podcast ve sosyal medya yayınlarıyla duyuruyoruz.</p>
+    <a class="btn" href={SITE.instagram}>Instagram'da takip et</a>
+    <a class="btn alt" href={`${base}bulten/`}>Bültenleri oku</a>
+  </section>
+
+  <h2>Son bültenler</h2>
+  {bultenler.length ? <div class="grid">{bultenler.map(b => (
+    <a class="card" href={`${base}bulten/${b.id}/`}>
+      {b.data.kapak && <img src={u(b.data.kapak)} alt="" />}
+      <div class="in"><span class="tag">Sayı {b.data.sayi}</span><h3>{b.data.baslik}</h3><span class="muted">{tarih(b.data.tarih)}</span></div>
+    </a>))}</div> : <p class="muted">İlk sayı yakında.</p>}
+
+  <h2>Podcast</h2>
+  {bolumler.length ? <ul class="list">{bolumler.map(p => (
+    <li><span class="tag">Bölüm {p.data.bolum}</span><h3><a href={`${base}podcast/${p.id}/`}>{p.data.baslik}</a></h3><span class="muted">{tarih(p.data.tarih)}</span></li>))}</ul> : <p class="muted">İlk bölüm yakında.</p>}
+
+  <h2>Instagram'dan öne çıkanlar</h2>
+  {paylasimlar.length ? <div class="grid">{paylasimlar.map(i => (
+    <a class="card" href={i.data.baglanti}>
+      {i.data.gorsel && <img class="sq" src={u(i.data.gorsel)} alt="" />}
+      <div class="in"><h3>{i.data.baslik}</h3><span class="muted">{tarih(i.data.tarih)}</span></div>
+    </a>))}</div> : <p class="muted">Paylaşımlar yakında.</p>}
+</Base>

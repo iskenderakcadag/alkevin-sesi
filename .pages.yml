@@ -1,0 +1,64 @@
+# Pages CMS ayarı (https://pagescms.org) — yönetim paneli buradan okunur.
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: bulten
+    label: Bülten sayıları
+    type: collection
+    path: src/content/bulten
+    view:
+      fields: [baslik, sayi, tarih]
+      primary: baslik
+      sort: [tarih]
+    fields:
+      - { name: baslik, label: Başlık, type: string, required: true }
+      - { name: sayi, label: Sayı numarası, type: number, required: true }
+      - { name: tarih, label: Yayın tarihi, type: date, required: true }
+      - { name: kapak, label: Kapak görseli, type: image }
+      - { name: pdf, label: Bülten PDF'i, type: file }
+      - { name: ozet, label: Kısa özet, type: text }
+      - { name: body, label: Ek yazı (isteğe bağlı), type: rich-text }
+  - name: podcast
+    label: Podcast bölümleri
+    type: collection
+    path: src/content/podcast
+    view:
+      fields: [baslik, bolum, tarih]
+      primary: baslik
+      sort: [tarih]
+    fields:
+      - { name: baslik, label: Başlık, type: string, required: true }
+      - { name: bolum, label: Bölüm numarası, type: number, required: true }
+      - { name: tarih, label: Yayın tarihi, type: date, required: true }
+      - { name: konuk, label: Konuk, type: string }
+      - { name: ozet, label: Kısa özet, type: text }
+      - { name: dinleBaglantisi, label: Dinleme bağlantısı (Spotify, YouTube vb.), type: string }
+      - { name: gomme, label: Gömme kodu (isteğe bağlı), type: text }
+      - { name: body, label: Bölüm notları, type: rich-text }
+  - name: instagram
+    label: Öne çıkan Instagram paylaşımları
+    type: collection
+    path: src/content/instagram
+    view:
+      fields: [baslik, tarih]
+      primary: baslik
+      sort: [tarih]
+    fields:
+      - { name: baslik, label: Başlık, type: string, required: true }
+      - { name: tarih, label: Tarih, type: date, required: true }
+      - { name: gorsel, label: Görsel, type: image }
+      - { name: baglanti, label: Paylaşımın bağlantısı, type: string, required: true }
+  - name: ekip
+    label: Ekip
+    type: collection
+    path: src/content/ekip
+    view:
+      fields: [ad, gorev]
+      primary: ad
+      sort: [sira]
+    fields:
+      - { name: ad, label: Ad soyad, type: string, required: true }
+      - { name: gorev, label: Görev, type: string, required: true }
+      - { name: sira, label: Sıra (küçük olan önce), type: number }
+      - { name: foto, label: Fotoğraf, type: image }

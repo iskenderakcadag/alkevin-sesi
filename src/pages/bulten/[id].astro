@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { u, tarih } from '../../site';
+export async function getStaticPaths() {
+  return (await getCollection('bulten')).map(e => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+---
+<Base title={e.data.baslik} description={e.data.ozet}>
+  <span class="tag">Sayı {e.data.sayi} · {tarih(e.data.tarih)}</span>
+  <h1>{e.data.baslik}</h1>
+  <div class="prose">
+    {e.data.pdf && <p><a class="btn" href={u(e.data.pdf)}>PDF'i aç / indir</a></p>}
+    {e.data.kapak && <img src={u(e.data.kapak)} alt="" style="max-width:320px;width:100%;border:1px solid var(--line)" />}
+    <Content />
+  </div>
+  {e.data.pdf && <iframe src={u(e.data.pdf)} width="100%" height="720" title={e.data.baslik}></iframe>}
+</Base>

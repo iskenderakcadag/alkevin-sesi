@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u } from '../../site';
+const ekip = (await getCollection('ekip')).sort((a, b) => a.data.sira - b.data.sira);
+---
+<Base title="Ekip">
+  <h1>Ekip</h1>
+  <p class="lead">ALKEV'in Sesi'ni hazırlayan öğrenciler ve danışman öğretmenimiz.</p>
+  {ekip.length ? <div class="grid">{ekip.map(k => (
+    <div class="person">{k.data.foto && <img src={u(k.data.foto)} alt={k.data.ad} />}<h3>{k.data.ad}</h3><span class="muted">{k.data.gorev}</span></div>))}</div> : <p class="muted">Ekip yakında burada.</p>}
+</Base>

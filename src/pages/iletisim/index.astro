@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../site';
+---
+<Base title="İletişim">
+  <h1>İletişim</h1>
+  <div class="prose">
+    <p>Haber ihbarı, görüş, düzeltme talebi veya ekibe katılmak için bize yazın.</p>
+    <p><a class="btn" href={`mailto:${SITE.eposta}`}>{SITE.eposta}</a></p>
+    <p><a class="btn alt" href={SITE.instagram}>Instagram</a>{SITE.youtube && <a class="btn alt" href={SITE.youtube}>YouTube</a>}</p>
+  </div>
+</Base>

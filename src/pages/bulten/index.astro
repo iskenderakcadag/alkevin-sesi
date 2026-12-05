@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { u, tarih } from '../../site';
+const base = import.meta.env.BASE_URL;
+const hepsi = (await getCollection('bulten')).sort((a, b) => b.data.sayi - a.data.sayi);
+---
+<Base title="Bülten">
+  <h1>Bülten arşivi</h1>
+  <p class="lead">Aylık bültenimizin tüm sayıları.</p>
+  {hepsi.length ? <div class="grid">{hepsi.map(b => (
+    <a class="card" href={`${base}bulten/${b.id}/`}>
+      {b.data.kapak && <img src={u(b.data.kapak)} alt="" />}
+      <div class="in"><span class="tag">Sayı {b.data.sayi}</span><h3>{b.data.baslik}</h3><span class="muted">{tarih(b.data.tarih)}</span></div>
+    </a>))}</div> : <p class="muted">Henüz sayı yok.</p>}
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { tarih } from '../../site';
+export async function getStaticPaths() {
+  return (await getCollection('podcast')).map(e => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+---
+<Base title={e.data.baslik} description={e.data.ozet}>
+  <span class="tag">Bölüm {e.data.bolum} · {tarih(e.data.tarih)}</span>
+  <h1>{e.data.baslik}</h1>
+  {e.data.konuk && <p class="muted">Konuk: {e.data.konuk}</p>}
+  {e.data.gomme && <div set:html={e.data.gomme} />}
+  {e.data.dinleBaglantisi && <p><a class="btn" href={e.data.dinleBaglantisi}>Dinle</a></p>}
+  <div class="prose"><Content /></div>
+</Base>
